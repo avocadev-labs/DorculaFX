@@ -132,14 +132,14 @@ void DorculaFXAudioProcessorEditor::paint (juce::Graphics& g)
 
     // Header
     auto header = bounds.removeFromTop (bounds.getHeight() * 0.18f);
-    g.setColour (LF::text);
-    g.setFont (juce::Font (juce::FontOptions (juce::jmax (16.0f, header.getHeight() * 0.42f), juce::Font::bold)));
-    g.drawText ("DORCULA", header.reduced (header.getHeight() * 0.5f, 0.0f), juce::Justification::centredLeft);
+    const auto titleArea = header.reduced (header.getHeight() * 0.5f, 0.0f);
+    const juce::Font titleFont (juce::FontOptions (juce::jmax (16.0f, header.getHeight() * 0.42f), juce::Font::bold));
 
-    const auto titleW = g.getCurrentFont().getStringWidthFloat ("DORCULA ");
-    g.setColour (LF::accent);
-    g.drawText ("FX", header.reduced (header.getHeight() * 0.5f, 0.0f).withTrimmedLeft (titleW),
-                juce::Justification::centredLeft);
+    juce::AttributedString title;
+    title.append ("DORCULA", titleFont, LF::text);
+    title.append ("FX", titleFont, LF::accent);
+    title.setJustification (juce::Justification::centredLeft);
+    title.draw (g, titleArea);
 
     g.setColour (LF::textDim);
     g.setFont (juce::Font (juce::FontOptions (juce::jmax (10.0f, header.getHeight() * 0.24f))));
@@ -155,17 +155,17 @@ void DorculaFXAudioProcessorEditor::paint (juce::Graphics& g)
 
 void DorculaFXAudioProcessorEditor::resized()
 {
-    auto bounds = getLocalBounds();
-    bounds.removeFromTop (juce::roundToInt (bounds.getHeight() * 0.18f));
-    auto panel = bounds.reduced (juce::roundToInt (bounds.getHeight() * 0.06f));
-    panel = panel.reduced (juce::roundToInt (panel.getWidth() * 0.03f), juce::roundToInt (panel.getHeight() * 0.08f));
+    auto bounds = getLocalBounds().toFloat();
+    bounds.removeFromTop (bounds.getHeight() * 0.18f);
+    auto panel = bounds.reduced (bounds.getHeight() * 0.06f);
+    panel = panel.reduced (panel.getWidth() * 0.03f, panel.getHeight() * 0.08f);
 
     Knob* knobs[] = { &inputKnob, &driveKnob, &outputKnob, &mixKnob };
-    const auto cellW = panel.getWidth() / 4;
+    const auto cellW = panel.getWidth() / 4.0f;
 
     for (auto* k : knobs)
     {
-        auto cell = panel.removeFromLeft (cellW);
+        auto cell = panel.removeFromLeft (cellW).toNearestInt();
         k->label.setBounds (cell.removeFromTop (20));
         k->slider.setBounds (cell.reduced (4));
     }

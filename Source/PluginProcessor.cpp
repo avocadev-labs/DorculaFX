@@ -22,7 +22,7 @@ DorculaFXAudioProcessor::DorculaFXAudioProcessor()
 juce::AudioProcessorValueTreeState::ParameterLayout DorculaFXAudioProcessor::createParameterLayout()
 {
     using namespace juce;
-    ParameterLayout layout;
+    AudioProcessorValueTreeState::ParameterLayout layout;
 
     auto dB = [] (float v, int) { return String (v, 1) + " dB"; };
     auto pc = [] (float v, int) { return String (roundToInt (v)) + " %"; };
