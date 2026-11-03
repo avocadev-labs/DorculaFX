@@ -14,3 +14,12 @@ Plug-ins are copied after build to `~/Library/Audio/Plug-Ins/VST3` and `~/Librar
 ## Validate
 
     auval -v aufx Dfx1 Dorc
+
+## Requirements
+
+- macOS on Apple Silicon, Command Line Tools, CMake, Ninja.
+- JUCE 9 at `~/Developer/JUCE` (override with `-DJUCE_DIR=`).
+
+## Status
+
+Working and installed; `auval` passes. IDs: manufacturer `Dorc`, plugin `Dfx1`. See `CLAUDE.md` for project notes.
