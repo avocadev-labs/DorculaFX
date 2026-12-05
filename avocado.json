@@ -1,0 +1,37 @@
+{
+  "architectures": [
+    "arm64"
+  ],
+  "bundleIdentifier": "com.dorcula.dorculafx",
+  "components": [
+    {
+      "destination": "/Applications",
+      "kind": "app",
+      "path": "DorculaFX.app"
+    }
+  ],
+  "id": "dorculafx",
+  "name": "DorculaFX",
+  "platforms": [
+    "macOS"
+  ],
+  "repository": "dorefraim-dev/DorculaFX",
+  "summary": "Effect plug-in, standalone build.",
+  "sync": [
+    {
+      "name": "Audio and MIDI devices",
+      "path": "~/Library/Application Support/DorculaFX.settings",
+      "scope": "machine"
+    }
+  ],
+  "tags": [
+    "AUDIO FX"
+  ],
+  "type": "application",
+  "build": {
+    "command": "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build --target DorculaFX_Standalone",
+    "products": [
+      "build/DorculaFX_artefacts/Release/Standalone/DorculaFX.app"
+    ]
+  }
+}
