@@ -15,7 +15,7 @@
   "platforms": [
     "macOS"
   ],
-  "repository": "dorefraim-dev/DorculaFX",
+  "repository": "avocadev-labs/DorculaFX",
   "summary": "Effect plug-in, standalone build.",
   "sync": [
     {
